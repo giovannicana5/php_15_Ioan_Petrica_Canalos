@@ -12,9 +12,9 @@ trait Calculator {
     public function div($a, $b) {
         return $a / $b;
     }
-    public function pow($a, $b) {
-        return $a ** $b;
-    }
+    // public function pow($a, $b) {
+    //     return $a ** $b;
+    // }
     public function sqr($a) {
         return sqrt($a);
     }
@@ -23,7 +23,7 @@ class Rettangolo {
     use Calculator;
     public $base;
     public $altezza;
-    public function __constructor($b, $h) {
+    public function __construct($b, $h) {
         $this->base = $b;
         $this->altezza = $h;
     }
@@ -36,15 +36,14 @@ class Rettangolo {
         return $result;
     }
     public function Diagonale() {
-        $altezza = $this->altezza ** 2;
-        $base = $this->base ** 2;
-        $sum = $this->sum($altezza, $base);
+        $baseAlQuadrato = $this->base ** 2;
+        $altezzaAlQuadrato = $this->altezza ** 2;
+        $sum = $this->sum($baseAlQuadrato, $altezzaAlQuadrato);
         $result = $this->sqr($sum);
         return $result;
     }
 }
-$rettangolo = new Rettangolo(5, 2);
-// print_r($rettangolo);
-$rettangolo->Area();
-$rettangolo->Perimetro();
-$rettangolo->Diagonale();
+$poligono = new Rettangolo(5, 2);
+echo $poligono->Area() . "\n";
+echo $poligono->Perimetro() . "\n";
+echo $poligono->Diagonale() . "\n";
